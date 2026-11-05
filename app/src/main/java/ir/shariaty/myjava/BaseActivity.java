@@ -115,6 +115,10 @@ public abstract class BaseActivity extends AppCompatActivity {
 //                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 //
 //        startActivity(intent);
+
+        Toast.makeText(this,
+                "خانه",
+                Toast.LENGTH_SHORT).show();
     }
 
     protected void navigateToAccount() {
@@ -123,9 +127,11 @@ public abstract class BaseActivity extends AppCompatActivity {
 //       Intent intent = new Intent(this, MainActivity.class);
 //        startActivity(intent);
 
-        Toast.makeText(this,
-                "پروفایل",
-                Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "پروفایل", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, ProfileActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+
     }
 
     protected void navigateToSettings() {
@@ -147,12 +153,11 @@ public abstract class BaseActivity extends AppCompatActivity {
 //                return true;
 //            }
 
-    /*
-    if (navItemId == R.id.nav_account &&
-            this instanceof ProfileActivity) {
+
+    if (navItemId == R.id.nav_account && this instanceof ProfileActivity) {
         return true;
     }
-
+ /*
     if (navItemId == R.id.nav_settings &&
             this instanceof SettingsActivity) {
         return true;

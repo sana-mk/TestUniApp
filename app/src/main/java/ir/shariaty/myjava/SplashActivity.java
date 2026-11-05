@@ -60,7 +60,7 @@ public class SplashActivity extends AppCompatActivity {
             TokenManager tokenManager = new TokenManager(this);
             Intent intent;
             if (tokenManager.isLoggedIn()) {
-                intent = new Intent(SplashActivity.this, CoursesActivity.class);
+                intent = new Intent(SplashActivity.this, ProfileActivity.class);
             } else {
                 intent = new Intent(SplashActivity.this, MainActivity.class);
             }

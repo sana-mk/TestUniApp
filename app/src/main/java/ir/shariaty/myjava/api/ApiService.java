@@ -5,6 +5,7 @@ import java.util.List;
 import ir.shariaty.myjava.model.Conference;
 import ir.shariaty.myjava.model.CourseModels;
 import ir.shariaty.myjava.model.LoginModels;
+import ir.shariaty.myjava.model.ProfileModels;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -32,8 +33,14 @@ public interface ApiService {
     @POST("api/TokenAuth/RefreshToken")
     Call<LoginModels.RefreshTokenResponse> refreshToken(@Query("refreshToken") String refreshToken);
 
-    @GET("user/profile/")
-    Call<ResponseBody> getProfile();
+//    @GET("user/profile/")
+//    Call<ResponseBody> getProfile();
+
+    @GET("api/services/app/Profile/GetCurrentUserProfileForEdit")
+    Call<ProfileModels.ProfileApiResponse> getCurrentUserProfile();
+
+    @GET("api/services/app/Profile/GetProfilePicture")
+    Call<ProfileModels.ProfilePictureApiResponse> getProfilePicture();
 
     @GET("conferences/")
     Call<List<Conference>> getConferences(@Query("topic") String topic);

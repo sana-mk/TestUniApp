@@ -225,7 +225,8 @@ public class MainActivity extends AppCompatActivity {
 
                     Toast.makeText(MainActivity.this, "خوش آمدید!", Toast.LENGTH_SHORT).show();
 
-                    navigateToCourses();
+//                    navigateToCourses();
+                      navigateToProfile();
 
                 } else {
                     Toast.makeText(MainActivity.this, "اطلاعات ورود اشتباه است", Toast.LENGTH_SHORT).show();
@@ -250,6 +251,11 @@ public class MainActivity extends AppCompatActivity {
 
     private void navigateToConferences() {
         Intent intent = new Intent(MainActivity.this, ConferencesActivity.class);
+        startActivity(intent);
+        finish();
+    }
+    private void navigateToProfile() {
+        Intent intent = new Intent(MainActivity.this,ProfileActivity.class);
         startActivity(intent);
         finish();
     }
