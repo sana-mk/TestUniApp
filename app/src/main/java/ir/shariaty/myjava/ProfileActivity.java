@@ -5,15 +5,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.util.Base64;
-import android.view.View;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.annotation.NonNull;
-
 import ir.shariaty.myjava.api.ApiService;
 import ir.shariaty.myjava.api.RetrofitClient;
 import ir.shariaty.myjava.model.ProfileModels;
@@ -37,7 +33,6 @@ public class ProfileActivity extends BaseActivity {
         setupHeader(true);
         setupBottomNav(R.id.nav_account);
 
-
         imageProfile = findViewById(R.id.imageView_profile);
         textFullName = findViewById(R.id.textView_full_name);
         textUsername = findViewById(R.id.textView_username);
@@ -45,13 +40,11 @@ public class ProfileActivity extends BaseActivity {
 
         apiService = RetrofitClient.getInstance(this).getApiService();
 
-
         setupClicks();
 
         loadProfile();
         loadProfilePicture();
     }
-
 
     private void setupClicks() {
         findViewById(R.id.button_edit_profile).setOnClickListener(v ->
@@ -94,11 +87,14 @@ public class ProfileActivity extends BaseActivity {
 
     private void loadProfile() {
         apiService.getCurrentUserProfile().enqueue(
-                new Callback<ProfileModels.ProfileApiResponse>() {
+                new Callback<>() {
 
                     @Override
                     public void onResponse(@NonNull Call<ProfileModels.ProfileApiResponse> call,
                                            @NonNull Response<ProfileModels.ProfileApiResponse> response) {
+
+                        if (isFinishing() || isDestroyed()) return;
+
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().getResult() != null) {
 
@@ -118,6 +114,7 @@ public class ProfileActivity extends BaseActivity {
                     @Override
                     public void onFailure(@NonNull Call<ProfileModels.ProfileApiResponse> call,
                                           @NonNull Throwable t) {
+                        if (isFinishing() || isDestroyed()) return;
                         Toast.makeText(ProfileActivity.this, "خطای شبکه", Toast.LENGTH_SHORT).show();
                     }
                 });
@@ -125,11 +122,13 @@ public class ProfileActivity extends BaseActivity {
 
     private void loadProfilePicture() {
         apiService.getProfilePicture().enqueue(
-                new Callback<ProfileModels.ProfilePictureApiResponse>() {
+                new Callback<>() {
 
                     @Override
                     public void onResponse(@NonNull Call<ProfileModels.ProfilePictureApiResponse> call,
                                            @NonNull Response<ProfileModels.ProfilePictureApiResponse> response) {
+
+                        if (isFinishing() || isDestroyed()) return;
 
                         if (!response.isSuccessful() || response.body() == null
                                 || response.body().getResult() == null) {
@@ -140,6 +139,10 @@ public class ProfileActivity extends BaseActivity {
                         String base64 = response.body().getResult().getProfilePicture();
                         if (base64 == null || base64.isEmpty()) {
                             return;   // کاربر عکس ندارد
+                        }
+
+                        if (base64.contains(",")) {
+                            base64 = base64.split(",")[1];
                         }
 
                         try {
