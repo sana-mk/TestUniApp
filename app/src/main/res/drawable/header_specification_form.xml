@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+<item android:top="30dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/primary_dark"/>
+    <corners
+        android:topLeftRadius="25dp"
+        android:topRightRadius="25dp"/>
+</shape>
+</item>
+
+    <item android:left="100dp"
+          android:right="100dp"
+          android:bottom="25dp">
+        <shape android:shape="rectangle">
+        <solid android:color="@color/primary_dark"/>
+        <corners
+            android:topLeftRadius="25dp"
+            android:topRightRadius="25dp"/>
+        </shape>
+
+    </item>
+</layer-list>
