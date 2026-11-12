@@ -44,7 +44,6 @@
             android:layout_width="match_parent"
             android:layout_height="55dp" />
 
-        <!-- 1 تکمیل فرم -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnComplete"
             android:layout_width="match_parent"
@@ -53,7 +52,7 @@
             android:layout_marginEnd="48dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="@color/card_background"
+            app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="20dp"
             app:cardElevation="3dp"
             app:strokeColor="@color/primary"
@@ -80,7 +79,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/vazirmatn_regular"
                     android:text="جهت ویرایش کلیک کنید"
-                    android:textColor="#3D5AFE"
+                    android:textColor="@color/link_text"
                     android:textSize="11sp" />
 
             </LinearLayout>
@@ -91,7 +90,6 @@
             android:layout_width="match_parent"
             android:layout_height="35dp" />
 
-        <!-- 2 مشاهده نتیجه ارزیابی فرم -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnResult"
             android:layout_width="match_parent"
@@ -100,7 +98,7 @@
             android:layout_marginEnd="48dp"
             android:clickable="true"
             android:focusable="true"
-            app:cardBackgroundColor="@color/card_background"
+            app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="20dp"
             app:cardElevation="3dp"
             app:strokeColor="@color/primary"
@@ -136,7 +134,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/vazirmatn_regular"
                     android:text="جهت مشاهده اطلاعات بیشتر کلیک کنید"
-                    android:textColor="#3D5AFE"
+                    android:textColor="@color/link_text"
                     android:textSize="11sp" />
 
             </LinearLayout>

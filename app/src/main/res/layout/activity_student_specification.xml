@@ -44,7 +44,7 @@
         <View android:id="@+id/headerView"
             android:layout_width="match_parent"
             android:layout_height="55dp"
-            android:background="@drawable/header_specification_form"/>
+            android:background="@drawable/header_form_specification"/>
 
         <TextView
             android:layout_width="match_parent"
@@ -61,7 +61,7 @@
         android:id="@+id/tvName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
+        android:layout_marginStart="30dp"
         android:text="نام و نام خانوادگی:"
         android:textColor="@color/text_dark"
         android:fontFamily="@font/vazirmatn_medium"
@@ -73,7 +73,7 @@
     <EditText
         android:id="@+id/etName"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:paddingStart="10dp"
@@ -102,7 +102,7 @@
     <EditText
         android:id="@+id/etId"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:inputType="number"
@@ -131,7 +131,7 @@
     <EditText
         android:id="@+id/etMajor"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:paddingStart="10dp"
@@ -221,7 +221,7 @@
     <EditText
         android:id="@+id/etAdvisor"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:paddingStart="10dp"
@@ -250,7 +250,7 @@
     <EditText
         android:id="@+id/etYear"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:inputType="number"
@@ -341,7 +341,7 @@
     <EditText
         android:id="@+id/etUnits"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:inputType="number"
@@ -371,7 +371,7 @@
     <EditText
         android:id="@+id/etEmail"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:inputType="textEmailAddress"
@@ -401,7 +401,7 @@
     <EditText
         android:id="@+id/etPhone"
         android:layout_width="0dp"
-        android:layout_height="20dp"
+        android:layout_height="25dp"
         android:layout_marginEnd="24dp"
         android:background="@color/card_background"
         android:inputType="phone"
