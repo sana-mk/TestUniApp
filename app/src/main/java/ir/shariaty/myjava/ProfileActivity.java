@@ -30,7 +30,7 @@ public class ProfileActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
-        setupHeader(true);
+        setupHeader(true, false, false);
         setupBottomNav(R.id.nav_account);
 
         imageProfile = findViewById(R.id.imageView_profile);

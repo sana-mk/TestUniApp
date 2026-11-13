@@ -24,4 +24,6 @@
     <color name="status_expired">#C23B22</color>
     <color name="status_text">#F3F3F7</color>
 
+    <color name="header_background">#284EA1</color>
+
 </resources>
