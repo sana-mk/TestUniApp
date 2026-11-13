@@ -53,7 +53,7 @@ public class CollaborationTicketActivity extends BaseActivity {
         bindViews();
         setupSpinners();
         setupTicketNumber(conferenceTitle);
-        setupHeader(true);
+        setupHeader(true, false, false);
         setupBottomNav(R.id.nav_home);
 
         btnSend.setOnClickListener(v -> submitTicket());

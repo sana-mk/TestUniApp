@@ -16,8 +16,46 @@
         android:layout_height="32dp"
         android:layout_marginStart="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="برگشت"
         android:padding="8dp"
         android:src="@drawable/back"
         app:tint="@color/white"/>
+
+    <ImageButton
+        android:id="@+id/btnMenu"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="منو"
+        android:padding="6dp"
+        android:src="@drawable/menu"
+        android:visibility="gone"
+        app:tint="@color/white" />
+
+    <ImageButton
+        android:id="@+id/btnLogout"
+        android:layout_width="50dp"
+        android:layout_height="25dp"
+        android:layout_gravity="end"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_logout"
+        android:contentDescription="خروج از حساب"
+        android:padding="6dp"
+        android:elevation="10dp"
+        android:src="@drawable/logout"
+        android:visibility="gone"
+        app:tint="@color/white" />
+
+    <TextView
+        android:id="@+id/txtHeaderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:visibility="gone"
+
+         />
 
 </com.google.android.material.appbar.MaterialToolbar>

@@ -27,4 +27,6 @@
     <color name="bad_result">#F0B9B2</color>
     <color name="good_result">#B9E2BB</color>
 
+    <color name="header_background">#284EA1</color>
+
 </resources>
