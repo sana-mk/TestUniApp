@@ -12,6 +12,7 @@
     <color name="gray">#88888D</color>
     <color name="bottom_nav_background">#F0F0F0</color>
     <color name="text">#6D6565</color>
+    <color name="link_text">#3D5AFE</color>
 
     <!-- Sara Login Colors -->
     <color name="sara_background">#F3F3F7</color>
@@ -23,4 +24,7 @@
     <color name="status_registered">#445EAC</color>
     <color name="status_expired">#C23B22</color>
     <color name="status_text">#F3F3F7</color>
+    <color name="bad_result">#F0B9B2</color>
+    <color name="good_result">#B9E2BB</color>
+
 </resources>

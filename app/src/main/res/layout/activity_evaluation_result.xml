@@ -26,26 +26,26 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:scrollbars="none"
-        app:layout_constraintTop_toBottomOf="@id/headerView"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavView">
+        app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintTop_toBottomOf="@id/headerView">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="16dp"
             android:paddingStart="24dp"
-            android:paddingEnd="24dp">
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="80dp"
+                android:layout_marginTop="60dp"
                 android:layout_marginBottom="8dp"
+                android:fontFamily="@font/vazirmatn_medium"
                 android:text="توضیحات استاد:"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/tvTeacherComments"
@@ -53,20 +53,20 @@
                 android:layout_height="120dp"
                 android:layout_marginBottom="18dp"
                 android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
                 android:gravity="top|start"
                 android:padding="10dp"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_regular" />
+                android:textSize="13sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
+                android:fontFamily="@font/vazirmatn_medium"
                 android:text="اصلاحات لازم:"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/tvRequiredChanges"
@@ -74,18 +74,17 @@
                 android:layout_height="130dp"
                 android:layout_marginBottom="36dp"
                 android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
                 android:gravity="top|start"
                 android:padding="10dp"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_regular" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardStatus"
                 android:layout_width="200dp"
                 android:layout_height="52dp"
-                android:layout_marginStart="85dp"
-                android:layout_marginEnd="85dp"
+                android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="8dp"
                 app:cardBackgroundColor="@color/good_result"
                 app:cardCornerRadius="20dp"
@@ -98,7 +97,7 @@
                     android:fontFamily="@font/vazirmatn_regular"
                     android:gravity="center"
                     android:text="درخواست شما تایید شد"
-                    android:textColor="@color/gray"
+                    android:textColor="@color/text_dark"
                     android:textSize="13sp" />
 
             </androidx.cardview.widget.CardView>

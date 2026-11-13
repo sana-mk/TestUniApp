@@ -7,13 +7,6 @@
     android:background="@color/background"
     android:layoutDirection="rtl">
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
-
     <include
         android:id="@+id/headerView"
         layout="@layout/include_headerpage_project"
@@ -31,415 +24,436 @@
     <androidx.cardview.widget.CardView
         android:id="@+id/tvTab"
         android:layout_width="0dp"
-        android:layout_height="38dp"
-        android:layout_marginTop="12dp"
-        app:cardCornerRadius="19dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/background"
-        app:layout_constraintWidth_percent="0.8"
-        app:layout_constraintTop_toBottomOf="@id/headerView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <View android:id="@+id/headerView"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:background="@drawable/header_form_specification"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="مشخصات دانشجو"
-            android:fontFamily="@font/vazir"
-            android:textColor="@color/white"
-            android:textSize="15sp" />
-
-    </androidx.cardview.widget.CardView>
-
-    <TextView
-        android:id="@+id/tvName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:text="نام و نام خانوادگی:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etName"
-        app:layout_constraintBottom_toBottomOf="@id/etName" />
-
-    <EditText
-        android:id="@+id/etName"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTab"
-        app:layout_constraintBottom_toTopOf="@id/etId"
-        app:layout_constraintVertical_chainStyle="spread" />
-
-    <TextView
-        android:id="@+id/tvId"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="شماره دانشجویی:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etId"
-        app:layout_constraintBottom_toBottomOf="@id/etId" />
-
-    <EditText
-        android:id="@+id/etId"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:inputType="number"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etName"
-        app:layout_constraintBottom_toTopOf="@id/etMajor" />
-
-    <TextView
-        android:id="@+id/tvMajor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="رشته / گرایش:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etMajor"
-        app:layout_constraintBottom_toBottomOf="@id/etMajor" />
-
-    <EditText
-        android:id="@+id/etMajor"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etId"
-        app:layout_constraintBottom_toTopOf="@id/tvDegree" />
-
-    <TextView
-        android:id="@+id/tvDegree"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="مقطع:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etMajor"
-        app:layout_constraintBottom_toTopOf="@id/cbContinuous" />
-
-    <CheckBox
-        android:id="@+id/cbContinuous"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="24dp"
-        android:buttonTint="#BDBDBD"
-        android:layoutDirection="rtl"
-        android:text="کارشناسی پیوسته"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textDirection="rtl"
-        android:textSize="13sp"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvDegree"
-        app:layout_constraintBottom_toTopOf="@id/cbAssoc" />
-
-    <CheckBox
-        android:id="@+id/cbNonContinuous"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="16dp"
-        android:buttonTint="#BDBDBD"
-        android:layoutDirection="rtl"
-        android:text="کارشناسی نا پیوسته"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textDirection="rtl"
-        android:textSize="13sp"
-        app:layout_constraintRight_toLeftOf="@id/cbContinuous"
-        app:layout_constraintTop_toTopOf="@id/cbContinuous"
-        app:layout_constraintBottom_toBottomOf="@id/cbContinuous" />
-
-    <CheckBox
-        android:id="@+id/cbAssoc"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="24dp"
-        android:buttonTint="#BDBDBD"
-        android:layoutDirection="rtl"
-        android:text="کاردانی"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textDirection="rtl"
-        android:textSize="13sp"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cbContinuous"
-        app:layout_constraintBottom_toTopOf="@id/etAdvisor" />
-
-
-    <TextView
-        android:id="@+id/tvAdvisor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="استاد راهنما:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etAdvisor"
-        app:layout_constraintBottom_toBottomOf="@id/etAdvisor" />
-
-    <EditText
-        android:id="@+id/etAdvisor"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cbAssoc"
-        app:layout_constraintBottom_toTopOf="@id/etYear" />
-
-
-    <TextView
-        android:id="@+id/tvYear"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="سال اخذ پروژه:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etYear"
-        app:layout_constraintBottom_toBottomOf="@id/etYear" />
-
-    <EditText
-        android:id="@+id/etYear"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:inputType="number"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etAdvisor"
-        app:layout_constraintBottom_toTopOf="@id/tvSemester" />
-
-    <TextView
-        android:id="@+id/tvSemester"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="نیمسال اخذ پروژه:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etYear"
-        app:layout_constraintBottom_toTopOf="@id/cbSummer" />
-
-    <CheckBox
-        android:id="@+id/cbSummer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="24dp"
-        android:buttonTint="#BDBDBD"
-        android:layoutDirection="ltr"
-        android:text="تابستان"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textDirection="rtl"
-        android:textSize="13sp"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvSemester"
-        app:layout_constraintBottom_toTopOf="@id/etUnits" />
-
-    <CheckBox
-        android:id="@+id/cbFirst"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="24dp"
-        android:buttonTint="#BDBDBD"
-        android:layoutDirection="ltr"
-        android:text="اول"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textDirection="rtl"
-        android:textSize="13sp"
-        app:layout_constraintRight_toLeftOf="@id/cbSummer"
-        app:layout_constraintTop_toTopOf="@id/cbSummer"
-        app:layout_constraintBottom_toBottomOf="@id/cbSummer" />
-
-    <CheckBox
-        android:id="@+id/cbSecond"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="24dp"
-        android:buttonTint="#BDBDBD"
-        android:layoutDirection="ltr"
-        android:text="دوم"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textDirection="rtl"
-        android:textSize="13sp"
-        app:layout_constraintRight_toLeftOf="@id/cbFirst"
-        app:layout_constraintTop_toTopOf="@id/cbSummer"
-        app:layout_constraintBottom_toBottomOf="@id/cbSummer" />
-
-
-    <TextView
-        android:id="@+id/tvUnits"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="تعداد واحد باقیمانده:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etUnits"
-        app:layout_constraintBottom_toBottomOf="@id/etUnits" />
-
-    <EditText
-        android:id="@+id/etUnits"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:inputType="number"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cbSummer"
-        app:layout_constraintBottom_toTopOf="@id/etEmail" />
-
-
-    <TextView
-        android:id="@+id/tvEmail"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="آدرس پست الکترونیک:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etEmail"
-        app:layout_constraintBottom_toBottomOf="@id/etEmail" />
-
-    <EditText
-        android:id="@+id/etEmail"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:inputType="textEmailAddress"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etUnits"
-        app:layout_constraintBottom_toTopOf="@id/etPhone" />
-
-
-    <TextView
-        android:id="@+id/tvPhone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:text="شماره تماس:"
-        android:textColor="@color/text_dark"
-        android:fontFamily="@font/vazirmatn_medium"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/etPhone"
-        app:layout_constraintBottom_toBottomOf="@id/etPhone" />
-
-    <EditText
-        android:id="@+id/etPhone"
-        android:layout_width="0dp"
-        android:layout_height="25dp"
-        android:layout_marginEnd="24dp"
-        android:background="@color/card_background"
-        android:inputType="phone"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:singleLine="true"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="@id/guideV"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etEmail"
-        app:layout_constraintBottom_toTopOf="@id/btnNext" />
-
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/btnNext"
-        android:layout_width="0dp"
         android:layout_height="42dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="12dp"
-        android:clickable="true"
-        android:focusable="true"
-        app:cardBackgroundColor="@color/primary"
-        app:cardCornerRadius="20dp"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="0dp"
         app:cardElevation="0dp"
-        app:layout_constraintWidth_percent="0.4"
-        app:layout_constraintTop_toBottomOf="@id/etPhone"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/headerView"
+        app:layout_constraintWidth_percent="0.85">
+
+        <View
+            android:id="@+id/viewTabBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/header_form_specification" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="مرحله بعد"
             android:fontFamily="@font/vazir"
+            android:gravity="center"
+            android:paddingBottom="6dp"
+            android:text="مشخصات دانشجو"
             android:textColor="@color/white"
             android:textSize="14sp" />
+
     </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:id="@+id/scrollStudent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintTop_toBottomOf="@id/tvTab">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.42" />
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="نام و نام خانوادگی:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etName"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etName" />
+
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
+                android:inputType="textPersonName"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="شماره دانشجویی:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etId"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etId" />
+
+            <EditText
+                android:id="@+id/etId"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
+                android:inputType="number"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/etName" />
+
+            <TextView
+                android:id="@+id/tvMajor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="رشته / گرایش:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etMajor"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etMajor" />
+
+            <EditText
+                android:id="@+id/etMajor"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
+                android:inputType="text"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/etId" />
+
+            <TextView
+                android:id="@+id/tvDegree"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="مقطع:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etMajor" />
+
+            <CheckBox
+                android:id="@+id/cbContinuous"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="4dp"
+                android:buttonTint="#BDBDBD"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:layoutDirection="rtl"
+                android:text="کارشناسی پیوسته"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvDegree" />
+
+            <CheckBox
+                android:id="@+id/cbNonContinuous"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="16dp"
+                android:buttonTint="#BDBDBD"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:layoutDirection="rtl"
+                android:text="کارشناسی ناپیوسته"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/cbContinuous"
+                app:layout_constraintStart_toEndOf="@id/cbContinuous"
+                app:layout_constraintTop_toTopOf="@id/cbContinuous" />
+
+            <CheckBox
+                android:id="@+id/cbAssoc"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:buttonTint="#BDBDBD"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:layoutDirection="rtl"
+                android:text="کاردانی"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cbContinuous" />
+
+            <TextView
+                android:id="@+id/tvAdvisor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="استاد راهنما:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etAdvisor"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etAdvisor" />
+
+            <EditText
+                android:id="@+id/etAdvisor"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
+                android:inputType="textPersonName"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/cbAssoc" />
+
+            <TextView
+                android:id="@+id/tvYear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="سال اخذ پروژه:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etYear"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etYear" />
+
+            <EditText
+                android:id="@+id/etYear"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
+                android:inputType="number"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/etAdvisor" />
+
+            <TextView
+                android:id="@+id/tvSemester"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="نیمسال اخذ پروژه:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etYear" />
+
+            <CheckBox
+                android:id="@+id/cbSummer"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="4dp"
+                android:buttonTint="#BDBDBD"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:layoutDirection="rtl"
+                android:text="تابستان"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSemester" />
+
+            <CheckBox
+                android:id="@+id/cbFirst"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="20dp"
+                android:buttonTint="#BDBDBD"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:layoutDirection="rtl"
+                android:text="اول"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/cbSummer"
+                app:layout_constraintStart_toEndOf="@id/cbSummer"
+                app:layout_constraintTop_toTopOf="@id/cbSummer" />
+
+            <CheckBox
+                android:id="@+id/cbSecond"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="20dp"
+                android:buttonTint="#BDBDBD"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:layoutDirection="rtl"
+                android:text="دوم"
+                android:textColor="@color/text_dark"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/cbSummer"
+                app:layout_constraintStart_toEndOf="@id/cbFirst"
+                app:layout_constraintTop_toTopOf="@id/cbSummer" />
+
+            <TextView
+                android:id="@+id/tvUnits"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="تعداد واحد باقیمانده:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etUnits"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etUnits" />
+
+            <EditText
+                android:id="@+id/etUnits"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
+                android:inputType="number"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/cbSummer" />
+
+            <TextView
+                android:id="@+id/tvEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="آدرس پست الکترونیک:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etEmail"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etEmail" />
+
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|left"
+                android:inputType="textEmailAddress"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textDirection="ltr"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/etUnits" />
+
+            <TextView
+                android:id="@+id/tvPhone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="شماره تماس:"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/etPhone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/etPhone" />
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="0dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/card_background"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|left"
+                android:inputType="phone"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/text_dark"
+                android:textDirection="ltr"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/guideV"
+                app:layout_constraintTop_toBottomOf="@id/etEmail" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnNext"
+                android:layout_width="125dp"
+                android:layout_height="42dp"
+                android:layout_marginTop="24dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="21dp"
+                app:cardElevation="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etPhone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:fontFamily="@font/vazir"
+                    android:gravity="center"
+                    android:text="مرحله بعد"
+                    android:textColor="@color/white"
+                    android:textSize="13sp" />
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

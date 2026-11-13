@@ -7,13 +7,6 @@
     android:background="@color/background"
     android:layoutDirection="rtl">
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
-
     <include
         android:id="@+id/headerView"
         layout="@layout/include_headerpage_project"
@@ -31,29 +24,31 @@
     <androidx.cardview.widget.CardView
         android:id="@+id/tvTab"
         android:layout_width="0dp"
-        android:layout_height="38dp"
+        android:layout_height="42dp"
         android:layout_marginTop="12dp"
-        app:cardCornerRadius="19dp"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="0dp"
         app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/background"
-        app:layout_constraintWidth_percent="0.8"
-        app:layout_constraintTop_toBottomOf="@id/headerView"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/headerView"
+        app:layout_constraintWidth_percent="0.85">
 
-        <View android:id="@+id/headerView"
+        <View
+            android:id="@+id/viewTabBg"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:background="@drawable/header_form_specification"/>
+            android:layout_height="match_parent"
+            android:background="@drawable/header_form_specification" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:paddingBottom="6dp"
+            android:fontFamily="@font/vazir"
             android:gravity="center"
             android:text="مشخصات پروژه"
-            android:fontFamily="@font/vazir"
             android:textColor="@color/white"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
     </androidx.cardview.widget.CardView>
 
@@ -63,28 +58,28 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:scrollbars="none"
-        app:layout_constraintTop_toBottomOf="@id/headerView"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavView">
+        app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintTop_toBottomOf="@id/tvTab">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="16dp"
             android:paddingStart="24dp"
-            android:paddingEnd="24dp">
+            android:paddingTop="20dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="60dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="8dp"
+                android:fontFamily="@font/vazirmatn_medium"
                 android:text="محور اصلی پژوهش:"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:textSize="13sp" />
 
             <EditText
                 android:id="@+id/etMainAxis"
@@ -98,6 +93,7 @@
                 android:gravity="top|start"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="10dp"
+                android:textColor="@color/text_dark"
                 android:textSize="13sp" />
 
             <TextView
@@ -106,10 +102,10 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="8dp"
+                android:fontFamily="@font/vazirmatn_medium"
                 android:text="محورهای فرعی پژوهش:"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:textSize="13sp" />
 
             <EditText
                 android:id="@+id/etSubAxes"
@@ -123,6 +119,7 @@
                 android:gravity="top|start"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="10dp"
+                android:textColor="@color/text_dark"
                 android:textSize="13sp" />
 
             <TextView
@@ -131,10 +128,10 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="8dp"
-                android:text="امکانات مورد نیاز(سخت‌افزاری و نرم افزاری):"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="امکانات مورد نیاز (سخت‌افزاری و نرم‌افزاری):"
                 android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:textSize="13sp" />
 
             <EditText
                 android:id="@+id/etRequirements"
@@ -147,6 +144,7 @@
                 android:gravity="top|start"
                 android:inputType="textMultiLine|textCapSentences"
                 android:padding="10dp"
+                android:textColor="@color/text_dark"
                 android:textSize="13sp" />
 
             <Space
@@ -157,10 +155,10 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp">
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/btnPrevious"
@@ -179,11 +177,11 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:fontFamily="@font/vazir"
                         android:gravity="center"
                         android:text="قبلی"
                         android:textColor="@color/primary"
-                        android:textSize="13sp"
-                        android:fontFamily="@font/vazir" />
+                        android:textSize="13sp" />
 
                 </com.google.android.material.card.MaterialCardView>
 
@@ -202,11 +200,11 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:fontFamily="@font/vazir"
                         android:gravity="center"
                         android:text="مرحله بعد"
                         android:textColor="@color/white"
-                        android:textSize="13sp"
-                        android:fontFamily="@font/vazir" />
+                        android:textSize="13sp" />
 
                 </androidx.cardview.widget.CardView>
 
