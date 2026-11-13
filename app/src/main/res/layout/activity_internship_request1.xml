@@ -35,7 +35,6 @@
             android:orientation="vertical"
             android:paddingBottom="16dp">
 
-            <!-- برچسب «مشخصات دانشجو» روی نوار آبی -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -63,44 +62,45 @@
 
             <TextView
                 android:id="@+id/textView_full_name"
+                android:labelFor="@id/editText_full_name"
                 style="@style/FormLabel"
                 android:text="نام و نام خانوادگی:"
                 android:layout_marginTop="33dp"/>
             <EditText
                 android:id="@+id/editText_full_name"
-                android:labelFor="@id/textView_full_name"
                 style="@style/FormField"
                 android:autofillHints="name"
                 android:inputType="textPersonName" />
 
             <TextView
                 android:id="@+id/textView_student_number"
+                android:labelFor="@id/editText_student_number"
                 style="@style/FormLabel"
                 android:text="شماره دانشجویی:" />
             <EditText
                 android:id="@+id/editText_student_number"
-                android:labelFor="@id/textView_student_number"
                 style="@style/FormField"
                 android:autofillHints="username"
                 android:inputType="number" />
 
             <TextView
                 android:id="@+id/textView_field"
+                android:labelFor="@id/editText_field"
                 style="@style/FormLabel"
                 android:text="رشته / گرایش:" />
             <EditText
                 android:id="@+id/editText_field"
-                android:labelFor="@id/textView_field"
                 style="@style/FormField"
-                android:inputType="text" />
+                android:inputType="text"
+                android:autofillHints=""/>
 
             <TextView
                 android:id="@+id/textView_mobile"
+                android:labelFor="@id/editText_mobile"
                 style="@style/FormLabel"
                 android:text="شماره همراه:" />
             <EditText
                 android:id="@+id/editText_mobile"
-                android:labelFor="@id/textView_mobile"
                 style="@style/FormField"
                 android:autofillHints="phone"
                 android:inputType="phone"
@@ -109,11 +109,11 @@
 
             <TextView
                 android:id="@+id/textView_phone"
+                android:labelFor="@id/editText_phone"
                 style="@style/FormLabel"
                 android:text="تلفن ثابت دانشجو:" />
             <EditText
                 android:id="@+id/editText_phone"
-                android:labelFor="@+id/textView_phone"
                 style="@style/FormField"
                 android:autofillHints="phone"
                 android:inputType="phone"
@@ -122,11 +122,11 @@
 
             <TextView
                 android:id="@+id/textView_address"
+                android:labelFor="@id/editText_address"
                 style="@style/FormLabel"
                 android:text="آدرس دانشجو:" />
             <EditText
                 android:id="@+id/editText_address"
-                android:labelFor="@id/textView_address"
                 style="@style/FormField"
                 android:layout_height="146dp"
                 android:autofillHints="postalAddress"
@@ -138,15 +138,19 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_next"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="100dp"
+                android:layout_height="45dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="24dp"
-                android:backgroundTint="#7E7FC4"
+                android:layout_marginTop="26dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="4dp"
                 android:text="مرحله بعد"
                 android:textSize="16sp"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
+                app:backgroundTint="#7D80C4"
                 app:cornerRadius="16dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

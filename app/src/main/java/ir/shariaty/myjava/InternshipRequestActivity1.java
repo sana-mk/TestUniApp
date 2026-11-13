@@ -15,7 +15,7 @@ public class InternshipRequestActivity1 extends BaseActivity{
         setupHeader(true,false,false);
         setHeaderTitle("فرم درخواست کارآموزی");
         findViewById(R.id.button_next).setOnClickListener(v ->
-                Toast.makeText(this, "مرحله بعد", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, InternshipRequestActivity2.class)));
 
 
         EditText addressEditText = findViewById(R.id.editText_address);
