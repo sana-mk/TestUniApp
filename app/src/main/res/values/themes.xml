@@ -10,7 +10,10 @@
     <!-- Bottom Navigation View Style -->
     <style name="Widget.Myjava.BottomNavigationView"
         parent="Widget.Material3.BottomNavigationView">
-        <item name="itemIconSize">@dimen/bottom_nav_icon_size</item>
+        <item name="android:minHeight">@dimen/bottom_nav_height</item>
+        <item name="itemIconSize">28dp</item>
+        <item name="itemPaddingTop">6dp</item>
+        <item name="itemPaddingBottom">6dp</item>
         <item name="itemActiveIndicatorStyle">
             @style/Widget.Myjava.BottomNavigationView.ActiveIndicator
         </item>

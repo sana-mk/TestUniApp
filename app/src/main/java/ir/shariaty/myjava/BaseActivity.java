@@ -1,14 +1,44 @@
 package ir.shariaty.myjava;
 
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public abstract class BaseActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+        applySystemBarInsets();
+    }
+
+    private void applySystemBarInsets() {
+        View contentView = findViewById(android.R.id.content);
+        if (contentView == null) return;
+
+        ViewCompat.setOnApplyWindowInsetsListener(contentView, (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()
+            );
+            v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
 
     protected void setupHeader(View.OnClickListener backListener) {
         View headerView = findViewById(R.id.headerView);
@@ -155,9 +185,6 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     private boolean isCurrentActivity(int navItemId) {
-        if (navItemId == R.id.nav_account && this instanceof ProfileActivity) {
-            return true;
-        }
-        return false;
+        return navItemId == R.id.nav_account && this instanceof ProfileActivity;
     }
 }
