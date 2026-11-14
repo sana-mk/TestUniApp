@@ -9,10 +9,10 @@
     android:layoutDirection="rtl">
 
     <include
-        android:id="@+id/form_header"
-        layout="@layout/include_project_header"
+        android:id="@+id/headerView"
+        layout="@layout/include_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="?attr/actionBarSize"
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
@@ -21,7 +21,7 @@
         android:gravity="top|center_horizontal"
         android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@+id/bottomNavView"
-        app:layout_constraintTop_toBottomOf="@id/form_header">
+        app:layout_constraintTop_toBottomOf="@id/headerView">
 
         <Space
             android:layout_width="match_parent"

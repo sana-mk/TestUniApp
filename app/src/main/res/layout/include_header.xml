@@ -14,6 +14,7 @@
         android:id="@+id/btnBack"
         android:layout_width="32dp"
         android:layout_height="32dp"
+        android:layout_gravity="start|center_vertical"
         android:layout_marginStart="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="برگشت"
@@ -26,6 +27,7 @@
         android:id="@+id/btnMenu"
         android:layout_width="32dp"
         android:layout_height="32dp"
+        android:layout_gravity="start|center_vertical"
         android:layout_marginStart="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="منو"
@@ -61,5 +63,53 @@
         android:textColor="@color/white"
         android:textSize="17sp"
         android:visibility="gone" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardSearch"
+        android:layout_width="220dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <ImageView
+                android:id="@+id/ivSearch"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/managesearch"
+                app:tint="@color/text_dark" />
+
+            <EditText
+                android:id="@+id/Searches"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:cursorVisible="true"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="start|center_vertical"
+                android:inputType="text"
+                android:layoutDirection="rtl"
+                android:singleLine="true"
+                android:textAlignment="textStart"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/gray"
+                android:textDirection="rtl"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
 </com.google.android.material.appbar.MaterialToolbar>

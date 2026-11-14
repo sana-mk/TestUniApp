@@ -9,14 +9,10 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.ImageView;
-
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import ir.shariaty.myjava.adapter.ConferenceAdapter;
 import ir.shariaty.myjava.database.AppDatabaseHelper;
 import ir.shariaty.myjava.model.Conference;
@@ -30,12 +26,15 @@ public class ConferencesActivity extends BaseActivity {
     private AppDatabaseHelper databaseHelper;
     private List<Conference> allConferences = new ArrayList<>();
     private EditText etSearch;
-    private ImageView ivBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conferences);
+
+        setupHeader(false, true, true);
+        setHeaderBackground(R.color.primary_dark);
+        setupHeaderSearch(true);
 
         databaseHelper = new AppDatabaseHelper(this);
         initViews();
@@ -59,16 +58,13 @@ public class ConferencesActivity extends BaseActivity {
     private void initViews() {
         rvConferences = findViewById(R.id.rvConferences);
         etSearch      = findViewById(R.id.Searches);
-        ivBack        = findViewById(R.id.ivBack);
-
         etSearch.clearFocus();
+    }
 
-        ivBack.setOnClickListener(v -> {
-            hideKeyboardAndClearFocus();
-            Intent intent = new Intent(ConferencesActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        });
+    @Override
+    protected void onHeaderLogoutClicked() {
+        hideKeyboardAndClearFocus();
+        super.onHeaderLogoutClicked();
     }
 
     private void setupFocusBehavior() {

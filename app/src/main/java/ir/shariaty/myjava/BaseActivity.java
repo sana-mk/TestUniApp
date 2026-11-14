@@ -58,8 +58,22 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
+    protected void setupHeaderSearch(boolean showSearch) {
+        View headerView = findViewById(R.id.headerView);
+        if (headerView == null) return;
+
+        View cardSearch = headerView.findViewById(R.id.cardSearch);
+        if (cardSearch != null) {
+            cardSearch.setVisibility(showSearch ? View.VISIBLE : View.GONE);
+        }
+    }
+
     protected void onHeaderLogoutClicked() {
-        //TODO
+        new ir.shariaty.myjava.utils.TokenManager(this).clearToken();
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     protected void setHeaderBackground(int resId) {

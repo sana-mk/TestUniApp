@@ -20,7 +20,7 @@
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_ticket_number"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="52dp"
         android:layout_marginTop="24dp"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
@@ -36,10 +36,9 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/vazirmatn_bold"
             android:textColor="@android:color/white"
             android:textSize="16sp"
-            android:textStyle="bold"
             tools:text="تیکت شماره : ۱۲۳۴" />
 
     </com.google.android.material.card.MaterialCardView>
@@ -67,103 +66,83 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="عنوان تیکت"
-                android:textAlignment="viewEnd"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="عنوان تیکت:"
                 android:textColor="@color/text_dark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/et_ticket_title"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="40dp"
                 android:layout_marginBottom="16dp"
-                android:background="@color/card_background"
-                android:gravity="center_vertical|end"
-                android:hint=""
+                android:background="@drawable/bg_internship_field"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="center_vertical|start"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingHorizontal="12dp"
-                android:textAlignment="viewEnd"
+                android:singleLine="true"
                 android:textColor="@color/text_dark"
-                android:textColorHint="@color/text"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="واحد"
-                android:textAlignment="viewEnd"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <Spinner
-                android:id="@+id/spinner_unit"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginBottom="16dp"
-                android:background="@color/card_background"
-                android:paddingHorizontal="12dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:fontFamily="sans-serif-medium"
-                android:text=""
-                android:textAlignment="viewEnd"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <Spinner
-                android:id="@+id/spinner_priority"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginBottom="20dp"
-                android:background="@color/card_background"
-                android:paddingHorizontal="12dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                android:gravity="center"
-                android:text=""
-                android:textAlignment="center"
-                android:textColor="@color/text"
                 android:textSize="14sp" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:fontFamily="sans-serif-medium"
-                android:text=""
-                android:textAlignment="viewEnd"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="واحد:"
                 android:textColor="@color/text_dark"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spinner_unit"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_internship_field"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="اولویت:"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spinner_priority"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_internship_field"
+                android:paddingHorizontal="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="متن پیام:"
+                android:textColor="@color/text_dark"
+                android:textSize="14sp" />
 
             <EditText
                 android:id="@+id/etTicketMessage"
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
                 android:layout_marginBottom="20dp"
-                android:background="@color/card_background"
-                android:gravity="top|end"
-                android:hint=""
+                android:background="@drawable/bg_internship_field"
+                android:fontFamily="@font/vazirmatn_regular"
+                android:gravity="top|start"
                 android:importantForAutofill="no"
                 android:inputType="textMultiLine"
                 android:padding="12dp"
-                android:textAlignment="viewEnd"
                 android:textColor="@color/text_dark"
                 android:textColorHint="@color/text"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSendTicket"
@@ -171,9 +150,10 @@
                 android:layout_height="44dp"
                 android:layout_gravity="center_horizontal"
                 android:backgroundTint="@color/primary"
-                android:minWidth="120dp"
-                android:text="success"
+                android:minWidth="130dp"
+                android:text="ثبت"
                 android:textColor="@android:color/white"
+                android:textSize="14sp"
                 app:cornerRadius="22dp" />
 
         </LinearLayout>
