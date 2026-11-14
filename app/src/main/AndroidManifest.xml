@@ -49,11 +49,9 @@
         <activity android:name=".ProfileActivity"
             android:exported="false" />
 
-        <activity android:name=".InternshipRequestActivity1"
-            android:exported="false" />
-
-        <activity android:name=".InternshipRequestActivity2"
-            android:exported="false" />
+        <activity android:name=".InternshipRequestActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 

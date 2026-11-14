@@ -1,176 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollView_step2"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:fillViewport="true"
+    tools:showIn="@layout/activity_internship_request1"
+    >
 
-    <include
-        android:id="@+id/headerView"
-        layout="@layout/include_header"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        android:layout_height="wrap_content"
+        android:layoutDirection="rtl"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginStart="36dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="36dp">
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scrollView_form"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/headerView"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_section_tab" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_section_tab"
+                android:fontFamily="@font/vazir"
+                android:gravity="center"
+                android:minWidth="210dp"
+                android:paddingHorizontal="20dp"
+                android:text="مشخصات محل کارآموزی"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/textView_workplace_name"
+            style="@style/FormLabel"
+            android:layout_marginTop="24dp"
+            android:labelFor="@id/editText_workplace_name"
+            android:text="نام محل کارآموزی:" />
+
+        <EditText
+            android:id="@+id/editText_workplace_name"
+            style="@style/FormField"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/textView_workplace_phone"
+            style="@style/FormLabel"
+            android:labelFor="@id/editText_workplace_phone"
+            android:text="شماره تلفن محل کارآموزی:" />
+
+        <EditText
+            android:id="@+id/editText_workplace_phone"
+            style="@style/FormField"
+            android:autofillHints="phone"
+            android:digits="0123456789"
+            android:gravity="center_vertical|left"
+            android:inputType="phone"
+            android:maxLength="11"
+            android:textDirection="ltr" />
+
+        <TextView
+            android:id="@+id/textView_workplace_address"
+            style="@style/FormLabel"
+            android:labelFor="@id/editText_workplace_address"
+            android:text="آدرس محل کارآموزی:" />
+
+        <EditText
+            android:id="@+id/editText_workplace_address"
+            style="@style/FormField"
+            android:layout_height="130dp"
+            android:autofillHints="postalAddress"
+            android:gravity="top|start"
+            android:inputType="textMultiLine"
+            android:padding="10dp"
+            android:scrollbars="vertical"
+            android:singleLine="false" />
+
+        <TextView
+            style="@style/FormLabel"
+            android:text="لوکیشن محل کارآموزی:" />
+
+        <ImageView
+            android:id="@+id/imageView_map"
+            android:layout_width="match_parent"
+            android:layout_height="146dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="40dp"
+            android:contentDescription="لوکیشن محل کارآموزی"
+            android:scaleType="centerCrop"
+            android:src="@drawable/location" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layoutDirection="rtl"
-            android:orientation="vertical"
-            android:paddingBottom="16dp">
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:orientation="horizontal">
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_previous"
+                android:layout_width="115dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="قبلی"
+                android:textAllCaps="false"
+                android:textColor="@color/primary"
+                android:textSize="14sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="20dp"
+                app:strokeColor="@color/primary"
+                app:strokeWidth="1dp" />
 
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginStart="37dp"
-                android:layout_marginTop="37dp"
-                android:layout_marginEnd="35dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_next_step2"
+                android:layout_width="115dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="مرحله بعد"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="20dp" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="18dp"
-                    android:layout_gravity="bottom"
-                    android:background="@drawable/bg_section_tab" />
-
-                <TextView
-                    android:layout_width="245dp"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="top|center_horizontal"
-                    android:background="@drawable/bg_section_tab"
-                    android:gravity="center"
-                    android:minWidth="250dp"
-                    android:minHeight="25dp"
-                    android:text="مشخصات محل کارآموزی"
-                    android:textColor="@color/white"
-                    android:textSize="18sp" />
-            </FrameLayout>
-
-
-            <TextView
-                android:id="@+id/textView_workplace_name"
-                android:labelFor="@id/editText_workplace_name"
-                style="@style/FormLabel"
-                android:text="نام محل کارآموزی:"
-                android:layout_marginTop="33dp"/>
-            <EditText
-                android:id="@+id/editText_workplace_name"
-                style="@style/FormField"
-                android:inputType="text" />
-
-
-            <TextView
-                android:id="@+id/textView_workplace_phone"
-                android:labelFor="@id/editText_workplace_phone"
-                style="@style/FormLabel"
-                android:text="شماره تلفن محل کارآموزی:" />
-            <EditText
-                android:id="@+id/editText_workplace_phone"
-                style="@style/FormField"
-                android:autofillHints="phone"
-                android:inputType="phone"
-                android:maxLength="11"
-                android:digits="0123456789"/>
-
-
-            <TextView
-                android:id="@+id/textView_workplace_address"
-                android:labelFor="@id/editText_workplace_address"
-                style="@style/FormLabel"
-                android:layout_marginTop="32dp"
-                android:text="آدرس محل کارآموزی:" />
-            <EditText
-                android:id="@+id/editText_workplace_address"
-                style="@style/FormField"
-                android:layout_height="146dp"
-                android:autofillHints="postalAddress"
-                android:gravity="top|start"
-                android:inputType="textMultiLine"
-                android:padding="8dp"
-                android:scrollbars="vertical"/>
-
-
-            <TextView
-                style="@style/FormLabel"
-                android:text="لوکیشن محل کارآموزی:" />
-
-            <ImageView
-                android:id="@+id/imageView_map"
-                android:layout_width="match_parent"
-                android:layout_height="146dp"
-                android:layout_marginStart="59dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginEnd="58dp"
-                android:contentDescription="لوکیشن محل کارآموزی"
-                android:scaleType="centerCrop"
-                android:src="@drawable/location" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="24dp"
-                android:gravity="center"
-                android:layoutDirection="ltr"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_next"
-                    android:layout_width="100dp"
-                    android:layout_height="45dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="4dp"
-                    android:text="مرحله بعد"
-                    android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    app:backgroundTint="#7D80C4"
-                    app:cornerRadius="16dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_previous"
-                    android:layout_width="100dp"
-                    android:layout_height="45dp"
-                    android:layout_marginStart="44dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:minWidth="0dp"
-                    android:paddingHorizontal="4dp"
-                    android:text="قبلی"
-                    android:textAllCaps="false"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="16dp"
-                    android:textColor="#7D80C4"
-                    app:strokeColor="#7D80C4"
-                    app:strokeWidth="1dp"/>
-
-            </LinearLayout>
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
 
-
-    <include
-        android:id="@+id/bottomNavView"
-        layout="@layout/include_bottom_nav"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
-
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

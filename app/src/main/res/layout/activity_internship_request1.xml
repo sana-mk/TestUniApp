@@ -4,8 +4,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
-
+    android:background="@color/background"
+    android:layoutDirection="rtl">
 
     <include
         android:id="@+id/headerView"
@@ -16,155 +16,170 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-
-
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/scrollView_form"
+    <ViewFlipper
+        android:id="@+id/viewFlipperInternship"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/headerView"
         app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/headerView">
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollView_step1"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layoutDirection="rtl"
-            android:orientation="vertical"
-            android:paddingBottom="16dp">
+            android:layout_height="match_parent"
+            android:fillViewport="true">
 
-            <FrameLayout
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_marginStart="37dp"
-                android:layout_marginTop="37dp"
-                android:layout_marginEnd="35dp">
+                android:layout_height="wrap_content"
+                android:layoutDirection="rtl"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
 
-                <View
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="18dp"
-                    android:layout_gravity="bottom"
-                    android:background="@drawable/bg_section_tab" />
+                    android:layout_height="40dp"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginEnd="36dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="16dp"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/bg_section_tab" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_section_tab"
+                        android:fontFamily="@font/vazir"
+                        android:gravity="center"
+                        android:minWidth="160dp"
+                        android:paddingHorizontal="20dp"
+                        android:text="مشخصات دانشجو"
+                        android:textColor="@color/white"
+                        android:textSize="18sp" />
+                </FrameLayout>
 
                 <TextView
-                    android:layout_width="150dp"
-                    android:layout_height="match_parent"
-                    android:minHeight="25dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_section_tab"
-                    android:gravity="center"
-                    android:text="مشخصات دانشجو"
+                    android:id="@+id/textView_full_name"
+                    style="@style/FormLabel"
+                    android:layout_marginTop="24dp"
+                    android:labelFor="@id/editText_full_name"
+                    android:text="نام و نام خانوادگی:" />
+
+                <EditText
+                    android:id="@+id/editText_full_name"
+                    style="@style/FormField"
+                    android:autofillHints="name"
+                    android:inputType="textPersonName" />
+
+                <TextView
+                    android:id="@+id/textView_student_number"
+                    style="@style/FormLabel"
+                    android:labelFor="@id/editText_student_number"
+                    android:text="شماره دانشجویی:" />
+
+                <EditText
+                    android:id="@+id/editText_student_number"
+                    style="@style/FormField"
+                    android:autofillHints="username"
+                    android:inputType="number" />
+
+                <TextView
+                    android:id="@+id/textView_field"
+                    style="@style/FormLabel"
+                    android:labelFor="@id/editText_field"
+                    android:text="رشته / گرایش:" />
+
+                <EditText
+                    android:id="@+id/editText_field"
+                    style="@style/FormField"
+                    android:importantForAutofill="no"
+                    android:inputType="text" />
+
+                <TextView
+                    android:id="@+id/textView_mobile"
+                    style="@style/FormLabel"
+                    android:labelFor="@id/editText_mobile"
+                    android:text="شماره همراه:" />
+
+                <EditText
+                    android:id="@+id/editText_mobile"
+                    style="@style/FormField"
+                    android:autofillHints="phone"
+                    android:digits="0123456789"
+                    android:gravity="center_vertical|left"
+                    android:inputType="phone"
+                    android:maxLength="11"
+                    android:textDirection="ltr" />
+
+                <TextView
+                    android:id="@+id/textView_phone"
+                    style="@style/FormLabel"
+                    android:labelFor="@id/editText_phone"
+                    android:text="تلفن ثابت دانشجو:" />
+
+                <EditText
+                    android:id="@+id/editText_phone"
+                    style="@style/FormField"
+                    android:autofillHints="phone"
+                    android:digits="0123456789"
+                    android:gravity="center_vertical|left"
+                    android:inputType="phone"
+                    android:maxLength="11"
+                    android:textDirection="ltr" />
+
+                <TextView
+                    android:id="@+id/textView_address"
+                    style="@style/FormLabel"
+                    android:labelFor="@id/editText_address"
+                    android:text="آدرس دانشجو:" />
+
+                <EditText
+                    android:id="@+id/editText_address"
+                    style="@style/FormField"
+                    android:layout_height="130dp"
+                    android:autofillHints="postalAddress"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine"
+                    android:padding="10dp"
+                    android:scrollbars="vertical"
+                    android:singleLine="false" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_next_step1"
+                    android:layout_width="115dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="24dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="مرحله بعد"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="18sp" />
-            </FrameLayout>
+                    android:textSize="14sp"
+                    app:backgroundTint="@color/primary"
+                    app:cornerRadius="20dp" />
 
-            <TextView
-                android:id="@+id/textView_full_name"
-                android:labelFor="@id/editText_full_name"
-                style="@style/FormLabel"
-                android:text="نام و نام خانوادگی:"
-                android:layout_marginTop="33dp"/>
-            <EditText
-                android:id="@+id/editText_full_name"
-                style="@style/FormField"
-                android:autofillHints="name"
-                android:inputType="textPersonName" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
 
-            <TextView
-                android:id="@+id/textView_student_number"
-                android:labelFor="@id/editText_student_number"
-                style="@style/FormLabel"
-                android:text="شماره دانشجویی:" />
-            <EditText
-                android:id="@+id/editText_student_number"
-                style="@style/FormField"
-                android:autofillHints="username"
-                android:inputType="number" />
+        <include layout="@layout/activity_internship_request_2" />
 
-            <TextView
-                android:id="@+id/textView_field"
-                android:labelFor="@id/editText_field"
-                style="@style/FormLabel"
-                android:text="رشته / گرایش:" />
-            <EditText
-                android:id="@+id/editText_field"
-                style="@style/FormField"
-                android:inputType="text"
-                android:autofillHints=""/>
-
-            <TextView
-                android:id="@+id/textView_mobile"
-                android:labelFor="@id/editText_mobile"
-                style="@style/FormLabel"
-                android:text="شماره همراه:" />
-            <EditText
-                android:id="@+id/editText_mobile"
-                style="@style/FormField"
-                android:autofillHints="phone"
-                android:inputType="phone"
-                android:maxLength="11"
-                android:digits="0123456789"/>
-
-            <TextView
-                android:id="@+id/textView_phone"
-                android:labelFor="@id/editText_phone"
-                style="@style/FormLabel"
-                android:text="تلفن ثابت دانشجو:" />
-            <EditText
-                android:id="@+id/editText_phone"
-                style="@style/FormField"
-                android:autofillHints="phone"
-                android:inputType="phone"
-                android:maxLength="11"
-                android:digits="0123456789"/>
-
-            <TextView
-                android:id="@+id/textView_address"
-                android:labelFor="@id/editText_address"
-                style="@style/FormLabel"
-                android:text="آدرس دانشجو:" />
-            <EditText
-                android:id="@+id/editText_address"
-                style="@style/FormField"
-                android:layout_height="146dp"
-                android:autofillHints="postalAddress"
-                android:gravity="top|start"
-                android:inputType="textMultiLine"
-                android:padding="8dp"
-                android:scrollbars="vertical"
-               />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_next"
-                android:layout_width="100dp"
-                android:layout_height="45dp"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="26dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="4dp"
-                android:text="مرحله بعد"
-                android:textSize="16sp"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                app:backgroundTint="#7D80C4"
-                app:cornerRadius="16dp" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+    </ViewFlipper>
 
     <include
         android:id="@+id/bottomNavView"
         layout="@layout/include_bottom_nav"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/bottom_nav_height"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-
-

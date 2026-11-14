@@ -11,4 +11,5 @@
     app:menu="@menu/bottom_nav_menu"
     app:itemIconTint="@color/text"
     app:labelVisibilityMode="unlabeled"
-    app:itemIconSize="28dp" />
+    app:itemIconSize="28dp"
+    android:layoutDirection="ltr"/>
