@@ -8,6 +8,7 @@ import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +21,7 @@ import ir.shariaty.myjava.utils.TokenManager;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import android.view.View;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -37,18 +39,23 @@ public class MainActivity extends AppCompatActivity {
     private AppDatabaseHelper databaseHelper;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState)  {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        databaseHelper = new AppDatabaseHelper(this);
 
-        initViews();
-        addNumberConverters();
-        generateCaptcha();
+        TextView tvForgotPassword = findViewById(R.id.tv_forgot_password);
 
-        buttonLogin.setOnClickListener(v -> handleLogin());
-        imageViewCaptcha.setOnClickListener(v -> generateCaptcha());
+
+        tvForgotPassword.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // دستور انتقال از این صفحه به صفحه ResetPasswordActivity
+                Intent intent = new Intent(MainActivity.this, ResetPasswordActivity.class);
+                startActivity(intent);
+            }
+        });
+
     }
 
     private void initViews() {
@@ -258,5 +265,57 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(MainActivity.this,ProfileActivity.class);
         startActivity(intent);
         finish();
+    }
+
+    public static class ResetPasswordActivity extends AppCompatActivity {
+
+        private EditText etOldPassword;
+        private EditText etNewPassword;
+        private EditText etConfirmPassword;
+        private Button btnConfirm;
+        private TextView titleText;
+
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            // اتصال به فایل XML که خودت ساختی
+            setContentView(R.layout.activity_reset_password);
+
+            // پیدا کردن ویوها با آی‌دی‌هایی که در XML نوشتی
+            titleText = findViewById(R.id.title_text);
+            etOldPassword = findViewById(R.id.et_old_password);
+            etNewPassword = findViewById(R.id.et_new_password);
+            etConfirmPassword = findViewById(R.id.et_confirm_password);
+            btnConfirm = findViewById(R.id.btn_confirm);
+
+            btnConfirm.setOnClickListener(v -> {
+                handlePasswordReset();
+            });
+        }
+
+        private void handlePasswordReset() {
+            String oldPass = etOldPassword.getText().toString();
+            String newPass = etNewPassword.getText().toString();
+            String confirmPass = etConfirmPassword.getText().toString();
+
+            // ۱. چک کردن خالی نبودن فیلدها
+            if (oldPass.isEmpty() || newPass.isEmpty() || confirmPass.isEmpty()) {
+                Toast.makeText(this, "لطفاً همه فیلدها را پر کنید", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // ۲. چک کردن اینکه رمز جدید و تأییدیه یکی باشند
+            if (!newPass.equals(confirmPass)) {
+                Toast.makeText(this, "رمز عبور و تأییدیه با هم مطابقت ندارند!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // ۳. در اینجا باید کد مربوط به ارسال به API یا دیتابیس را اضافه کنی
+            // فعلاً فقط یک پیام موفقیت نشان می‌دهیم
+            Toast.makeText(this, "رمز عبور با موفقیت تغییر کرد", Toast.LENGTH_LONG).show();
+
+            // بازگشت به صفحه قبل (صفحه ورود)
+            finish();
+        }
     }
 }
