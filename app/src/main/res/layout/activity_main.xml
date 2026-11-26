@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
-                android:gravity="end"
+                android:gravity="start"
                 android:text="نام کاربری:"
                 android:textColor="@color/text"
                 android:textSize="16sp" />
@@ -84,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
-                android:gravity="end"
+                android:gravity="start"
                 android:text="رمز:"
                 android:textColor="@color/text"
                 android:textSize="16sp" />
@@ -114,11 +114,11 @@
                 android:id="@+id/tv_forgot_password"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="start"
+                android:layout_gravity="center"
                 android:layout_marginTop="8dp"
-                android:text="فراموشی رمز عبور؟"
-                android:textColor="@color/primary"
-                android:textSize="14sp"
+                android:text="بازیابی رمز عبور"
+                android:textColor="@color/primary_dark"
+                android:textSize="16sp"
                 android:clickable="true"
                 android:focusable="true" />
 

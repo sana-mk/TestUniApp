@@ -232,8 +232,9 @@ public class MainActivity extends AppCompatActivity {
                     tokenManager.saveTokens(accessToken, refreshToken, expireInSeconds);
 
                     Toast.makeText(MainActivity.this, "خوش آمدید!", Toast.LENGTH_SHORT).show();
-//                    navigateToCourses();
-                      navigateToProfile();
+//                  navigateToCourses();
+//                  navigateToProfile();
+                    navigateToHome();
                 } else {
                     Toast.makeText(MainActivity.this, "اطلاعات ورود اشتباه است", Toast.LENGTH_SHORT).show();
                     generateCaptcha();
@@ -264,6 +265,12 @@ public class MainActivity extends AppCompatActivity {
 
     private void navigateToProfile() {
         Intent intent = new Intent(MainActivity.this, ProfileActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
+    private void navigateToHome() {
+        Intent intent = new Intent(MainActivity.this, HomeActivity.class);
         startActivity(intent);
         finish();
     }

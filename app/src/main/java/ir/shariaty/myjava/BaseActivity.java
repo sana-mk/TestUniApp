@@ -71,8 +71,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (btnMenu != null) {
             if (showMenu) {
                 btnMenu.setVisibility(View.VISIBLE);
-                btnMenu.setOnClickListener(v ->
-                        Toast.makeText(this, "منو کلیک شد", Toast.LENGTH_SHORT).show());
+                btnMenu.setOnClickListener(v -> onHeaderMenuClicked());
             } else {
                 btnMenu.setVisibility(View.GONE);
             }
@@ -104,6 +103,10 @@ public abstract class BaseActivity extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    protected void onHeaderMenuClicked() {
+        Toast.makeText(this, "منو کلیک شد", Toast.LENGTH_SHORT).show();
     }
 
     protected void setHeaderBackground(int resId) {
