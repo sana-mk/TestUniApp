@@ -53,9 +53,6 @@ public class ProfileActivity extends BaseActivity {
         findViewById(R.id.textView_manage_password).setOnClickListener(v ->
                 Toast.makeText(this, "مدیریت رمز عبور", Toast.LENGTH_SHORT).show());
 
-        findViewById(R.id.textView_action_log).setOnClickListener(v ->
-                Toast.makeText(this, "لاگ اقدامات", Toast.LENGTH_SHORT).show());
-
         btnLogout.setOnClickListener(v -> logout());
     }
 
