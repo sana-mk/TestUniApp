@@ -21,4 +21,19 @@
     <string name="register_full">ثبت نام شده</string>
     <string name="register_closed">منقضی شده</string>
 
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="language">زبان</string>
+    <string name="font_size">سایز فونت</string>
+    <string name="theme">تم</string>
+
+
+    <string name="reset">بازنشانی</string>
+
+    <string name="reset_confirm_title">بازنشانی تنظیمات</string>
+    <string name="reset_confirm_message">تم و سایز فونت به حالت پیش‌ فرض بر میگردد. ادامه میدهید؟</string>
+    <string name="yes">بله</string>
+    <string name="cancel">انصراف</string>
+    <string name="settings_reset_done">تنظیمات بازنشانی شد</string>
+
 </resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sarir</string>
+    <string name="conferences_title">Conferences</string>
+
+    <!-- Placeholder values for layout preview in the designer -->
+    <string name="conference_title">Conference Title</string>
+    <string name="conference_organizer">Organizer: Lom Libsam</string>
+    <string name="conference_place">Location: Phase 2 Amphitheater</string>
+    <string name="conference_date">Date: 23 Bahman 1404</string>
+    <string name="conference_time">Time: 15:30</string>
+
+    <!-- Label format — %s is replaced with the actual value from the model (used in ConferenceAdapter) -->
+    <string name="label_organizer">Organizer: %s</string>
+    <string name="label_place">Location: %s</string>
+    <string name="label_date">Date: %s</string>
+    <string name="label_time">Time: %s</string>
+
+    <!-- Registration button states -->
+    <string name="register_open">Register</string>
+    <string name="register_warning">Registration Full</string>
+    <string name="register_full">Registered</string>
+    <string name="register_closed">Expired</string>
+
+    <string name="settings_title">ُSettings</string>
+    <string name="language">Language</string>
+    <string name="font_size">Font Size</string>
+    <string name="theme">Theme</string>
+    <string name="reset">Reset</string>
+
+    <string name="reset_confirm_title">Reset Settings</string>
+    <string name="reset_confirm_message">The theme and font size will be restored to their default settings. Do you want to continue?</string>
+    <string name="yes">Yes</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings_reset_done">Settings have been reset</string>
+
+</resources>
