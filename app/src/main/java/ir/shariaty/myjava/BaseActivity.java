@@ -10,15 +10,31 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.content.Context;
+import android.content.res.Configuration;
+import ir.shariaty.myjava.utils.SettingsManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
+    private int createdFontLevel;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        createdFontLevel = new SettingsManager(this).getFontLevel();
+
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (new SettingsManager(this).getFontLevel() != createdFontLevel) {
+            recreate();
+        }
     }
 
     @Override
@@ -26,6 +42,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.setContentView(layoutResID);
         applySystemBarInsets();
     }
+
 
     private void applySystemBarInsets() {
         View contentView = findViewById(android.R.id.content);
@@ -184,10 +201,29 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected void navigateToSettings() {
-        Toast.makeText(this, "تنظیمات", Toast.LENGTH_SHORT).show();
-    }
+        Intent intent = new Intent(this, SettingsActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+         }
 
     private boolean isCurrentActivity(int navItemId) {
-        return navItemId == R.id.nav_account && this instanceof ProfileActivity;
+        if (navItemId == R.id.nav_account && this instanceof ProfileActivity) {
+            return true;
+        }
+        if (navItemId == R.id.nav_settings && this instanceof SettingsActivity) {
+            return true;
+        }
+        return false;
+
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        float scale = new SettingsManager(newBase).getFontScale();
+
+        Configuration config = new Configuration(newBase.getResources().getConfiguration());
+        config.fontScale = scale;
+
+        super.attachBaseContext(newBase.createConfigurationContext(config));
     }
 }
