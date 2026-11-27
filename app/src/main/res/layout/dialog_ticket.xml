@@ -5,8 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:layoutDirection="rtl">
+    android:background="@color/background" >
 
     <include
         android:id="@+id/headerView"
@@ -36,7 +35,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:fontFamily="@font/vazirmatn_bold"
             android:textColor="@android:color/white"
             android:textSize="16sp"
             tools:text="تیکت شماره : ۱۲۳۴" />
@@ -66,7 +64,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:fontFamily="@font/vazirmatn_medium"
                 android:text="عنوان تیکت:"
                 android:textColor="@color/text_dark"
                 android:textSize="14sp" />
@@ -77,7 +74,6 @@
                 android:layout_height="40dp"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/bg_internship_field"
-                android:fontFamily="@font/vazirmatn_regular"
                 android:gravity="center_vertical|start"
                 android:importantForAutofill="no"
                 android:inputType="text"
@@ -90,7 +86,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:fontFamily="@font/vazirmatn_medium"
                 android:text="واحد:"
                 android:textColor="@color/text_dark"
                 android:textSize="14sp" />
@@ -107,7 +102,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:fontFamily="@font/vazirmatn_medium"
                 android:text="اولویت:"
                 android:textColor="@color/text_dark"
                 android:textSize="14sp" />
@@ -124,7 +118,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:fontFamily="@font/vazirmatn_medium"
                 android:text="متن پیام:"
                 android:textColor="@color/text_dark"
                 android:textSize="14sp" />
@@ -135,7 +128,6 @@
                 android:layout_height="140dp"
                 android:layout_marginBottom="20dp"
                 android:background="@drawable/bg_internship_field"
-                android:fontFamily="@font/vazirmatn_regular"
                 android:gravity="top|start"
                 android:importantForAutofill="no"
                 android:inputType="textMultiLine"

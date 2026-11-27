@@ -5,8 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:layoutDirection="rtl">
+    android:background="@color/background" >
 
     <include
         android:id="@+id/headerView"
@@ -33,7 +32,6 @@
             android:layout_marginStart="35dp"
             android:layout_marginEnd="35dp"
             android:background="@drawable/radius_gradient_btn"
-            android:fontFamily="@font/vazirmatn_bold"
             android:gravity="center"
             android:text="تکمیل و بررسی فرم پروژه"
             android:textColor="@color/white"
@@ -68,7 +66,6 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/vazir"
                     android:text="1 تکمیل فرم"
                     android:textColor="@color/text_dark"
                     android:textSize="18sp" />
@@ -78,7 +75,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:fontFamily="@font/vazirmatn_regular"
                     android:text="جهت ویرایش کلیک کنید"
                     android:textColor="@color/link_text"
                     android:textSize="11sp"
@@ -118,7 +114,6 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/vazir"
                     android:text="2 مشاهده نتیجه ارزیابی فرم"
                     android:textColor="@color/text_dark"
                     android:textSize="18sp" />
@@ -128,7 +123,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:fontFamily="@font/vazirmatn_regular"
                     android:text="وضعیت : رد شده"
                     android:textColor="@color/gray"
                     android:textSize="11sp"
@@ -139,7 +133,6 @@
                     android:id="@+id/tvResultAction"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/vazirmatn_regular"
                     android:text="جهت مشاهده اطلاعات بیشتر کلیک کنید"
                     android:textColor="@color/link_text"
                     android:textSize="11sp"

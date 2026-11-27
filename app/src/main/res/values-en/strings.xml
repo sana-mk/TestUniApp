@@ -22,7 +22,7 @@
     <string name="register_full">Registered</string>
     <string name="register_closed">Expired</string>
 
-    <string name="settings_title">ُSettings</string>
+    <string name="settings_title">Settings</string>
     <string name="language">Language</string>
     <string name="font_size">Font Size</string>
     <string name="theme">Theme</string>

@@ -6,8 +6,7 @@
     android:id="@+id/rootHome"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:layoutDirection="rtl">
+    android:background="@color/background" >
 
     <include
         android:id="@+id/headerView"
@@ -61,7 +60,6 @@
                         android:layout_height="match_parent"
                         android:layout_gravity="start|top"
                         android:background="@drawable/bg_home_section_bar"
-                        android:fontFamily="@font/vazirmatn_medium"
                         android:gravity="center"
                         android:text="همایش ها"
                         android:textColor="@color/white"
@@ -101,7 +99,6 @@
                     android:layout_height="30dp"
                     android:layout_gravity="start"
                     android:background="@drawable/bg_home_section_bar"
-                    android:fontFamily="@font/vazirmatn_medium"
                     android:gravity="center"
                     android:text="اطلاعیه ها"
                     android:textColor="@color/white"
@@ -121,7 +118,6 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:ellipsize="end"
-                        android:fontFamily="@font/vazirmatn_regular"
                         android:gravity="top|start"
                         android:maxLines="4"
                         android:textColor="@color/text_dark"
@@ -147,7 +143,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:fontFamily="@font/vazirmatn_medium"
                     android:text="مدیریت همایش ها"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -176,7 +171,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:fontFamily="@font/vazirmatn_medium"
                     android:text="برنامه هفتگی"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -205,7 +199,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:fontFamily="@font/vazirmatn_medium"
                     android:text="امور پروژه"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -234,7 +227,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:fontFamily="@font/vazirmatn_medium"
                     android:text="امور کار آموزی"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -262,7 +254,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:fontFamily="@font/vazirmatn_medium"
                     android:text="مدیریت تیکت ها"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
@@ -356,7 +347,6 @@
                 android:id="@+id/tvMenuHome"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/vazirmatn_regular"
                 android:text="خانه"
                 android:textColor="@color/gray"
                 android:textSize="13sp" />
@@ -385,7 +375,6 @@
                 android:id="@+id/tvMenuPastConferences"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/vazirmatn_regular"
                 android:text="همایش های پیشین"
                 android:textColor="@color/gray"
                 android:textSize="13sp" />
@@ -414,7 +403,6 @@
                 android:id="@+id/tvMenuPastAnnouncements"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/vazirmatn_regular"
                 android:text="اطلاعیه های پیشین"
                 android:textColor="@color/gray"
                 android:textSize="13sp" />

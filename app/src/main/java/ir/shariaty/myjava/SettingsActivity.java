@@ -37,7 +37,6 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void setupListeners() {
-
         switchTheme.setOnCheckedChangeListener((button, isChecked) -> {
             if (isChecked == settings.isDarkMode()) return;
             settings.setDarkMode(isChecked);
@@ -82,11 +81,17 @@ public class SettingsActivity extends BaseActivity {
 
         Toast.makeText(this, R.string.settings_reset_done, Toast.LENGTH_SHORT).show();
 
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"));
+        LocaleListCompat defaultLocale = LocaleListCompat.forLanguageTags(MyApp.DEFAULT_LANGUAGE);
+        boolean localeChanged = !AppCompatDelegate.getApplicationLocales().toLanguageTags()
+                .equals(defaultLocale.toLanguageTags());
+
+        if (localeChanged) {
+            AppCompatDelegate.setApplicationLocales(defaultLocale);
+        }
 
         if (wasDark) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-        } else {
+        } else if (!localeChanged) {
             recreate();
         }
     }
@@ -99,7 +104,7 @@ public class SettingsActivity extends BaseActivity {
                 .setTitle(R.string.language)
                 .setItems(names, (dialog, which) ->
                         AppCompatDelegate.setApplicationLocales(
-                                androidx.core.os.LocaleListCompat.forLanguageTags(tags[which])))
+                                LocaleListCompat.forLanguageTags(tags[which])))
                 .show();
     }
 }
