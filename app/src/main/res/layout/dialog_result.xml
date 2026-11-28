@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layoutDirection="rtl"
     android:background="@color/background">
 
 
@@ -29,7 +28,6 @@
             android:text="✓"
             android:textSize="34sp"
             android:textColor="@color/white"
-            android:fontFamily="@font/vazirmatn_bold"
             android:gravity="center"
             android:layout_marginBottom="16dp"
             android:background="@drawable/bg_circle_primary" />
@@ -42,7 +40,6 @@
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/text_dark"
-            android:fontFamily="@font/vazirmatn_bold"
             android:gravity="center"
             android:layout_marginBottom="8dp" />
 
@@ -53,7 +50,6 @@
             android:text="توضیحات بیشتر"
             android:textSize="13sp"
             android:textColor="@color/text"
-            android:fontFamily="@font/vazirmatn_regular"
             android:gravity="center"
             android:lineSpacingMultiplier="1.4"
             android:layout_marginBottom="24dp" />
@@ -67,7 +63,6 @@
             android:textColor="@color/white"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:fontFamily="@font/vazirmatn_bold"
             app:backgroundTint="@color/primary_dark"
             app:cornerRadius="24dp" />
 

@@ -56,8 +56,7 @@
                 android:text="@string/conference_title"
                 android:textSize="@dimen/text_size_large"
                 android:textStyle="bold"
-                android:textColor="@color/text"
-                android:fontFamily="@font/vazirmatn_bold" />
+                android:textColor="@color/text" />
 
             <TextView
                 android:id="@+id/tvOrganizer"
@@ -66,8 +65,7 @@
                 android:text="@string/conference_organizer"
                 android:textSize="@dimen/text_size_medium"
                 android:textColor="@color/text"
-                android:layout_marginTop="@dimen/margin_small"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:layout_marginTop="@dimen/margin_small" />
 
             <!-- Place -->
             <TextView
@@ -77,8 +75,7 @@
                 android:text="@string/conference_place"
                 android:textSize="@dimen/text_size_medium"
                 android:textColor="@color/text"
-                android:layout_marginTop="@dimen/margin_small"
-                android:fontFamily="@font/vazirmatn_regular" />
+                android:layout_marginTop="@dimen/margin_small" />
 
             <!-- Date -->
             <TextView
@@ -88,8 +85,7 @@
                 android:text="@string/conference_date"
                 android:textSize="@dimen/text_size_medium"
                 android:textColor="@color/text"
-                android:layout_marginTop="@dimen/margin_small"
-                android:fontFamily="@font/vazirmatn_regular" />
+                android:layout_marginTop="@dimen/margin_small" />
 
             <!-- Time -->
             <TextView
@@ -99,8 +95,7 @@
                 android:text="@string/conference_time"
                 android:textSize="@dimen/text_size_medium"
                 android:textColor="@color/text"
-                android:layout_marginTop="@dimen/margin_small"
-                android:fontFamily="@font/vazirmatn_regular" />
+                android:layout_marginTop="@dimen/margin_small" />
 
         </LinearLayout>
 
@@ -128,7 +123,6 @@
                 android:textSize="@dimen/text_size_small"
                 android:textColor="@color/status_text"
                 style="@style/Widget.Material3.Button.ElevatedButton"
-                android:fontFamily="@font/vazirmatn_bold"
                 android:layout_marginEnd="@dimen/margin_medium"/>
 
             <TextView
@@ -137,8 +131,7 @@
                 android:layout_height="wrap_content"
                 android:text="وضعیت:"
                 android:textSize="@dimen/text_size_small"
-                android:textColor="@color/text"
-                android:fontFamily="@font/vazirmatn_medium" />
+                android:textColor="@color/text" />
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

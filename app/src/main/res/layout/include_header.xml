@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="?attr/actionBarSize"
     android:background="@drawable/toolbar_gradient_background"
-    android:layoutDirection="rtl"
     app:contentInsetStart="0dp"
     app:contentInsetEnd="0dp">
 
@@ -57,7 +56,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:fontFamily="@font/vazirmatn_bold"
         android:gravity="center"
         android:maxLines="2"
         android:textColor="@color/white"
@@ -78,7 +76,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
-            android:layoutDirection="rtl"
             android:orientation="horizontal"
             android:paddingHorizontal="12dp">
 
@@ -97,15 +94,12 @@
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
                 android:cursorVisible="true"
-                android:fontFamily="@font/vazirmatn_regular"
                 android:gravity="start|center_vertical"
                 android:inputType="text"
-                android:layoutDirection="rtl"
                 android:singleLine="true"
                 android:textAlignment="textStart"
                 android:textColor="@color/text_dark"
                 android:textColorHint="@color/gray"
-                android:textDirection="rtl"
                 android:textSize="13sp" />
 
         </LinearLayout>

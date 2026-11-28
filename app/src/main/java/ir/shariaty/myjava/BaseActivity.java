@@ -7,18 +7,39 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
+import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import android.content.Context;
+import android.content.res.Configuration;
+import ir.shariaty.myjava.utils.SettingsManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import java.util.Locale;
+
 public abstract class BaseActivity extends AppCompatActivity {
+
+    private int createdFontLevel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        applyLayoutDirection(this);
+        createdFontLevel = new SettingsManager(this).getFontLevel();
+
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (new SettingsManager(this).getFontLevel() != createdFontLevel) {
+            recreate();
+        }
     }
 
     @Override
@@ -26,6 +47,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.setContentView(layoutResID);
         applySystemBarInsets();
     }
+
 
     private void applySystemBarInsets() {
         View contentView = findViewById(android.R.id.content);
@@ -174,7 +196,9 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected void navigateToHome() {
-        Toast.makeText(this, "خانه", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, HomeActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
     }
 
     protected void navigateToAccount() {
@@ -184,10 +208,51 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected void navigateToSettings() {
-        Toast.makeText(this, "تنظیمات", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, SettingsActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
     }
 
     private boolean isCurrentActivity(int navItemId) {
-        return navItemId == R.id.nav_account && this instanceof ProfileActivity;
+        if (navItemId == R.id.nav_home && this instanceof HomeActivity) {
+            return true;
+        }
+        if (navItemId == R.id.nav_account && this instanceof ProfileActivity) {
+            return true;
+        }
+        return navItemId == R.id.nav_settings && this instanceof SettingsActivity;
+    }
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        float scale = new SettingsManager(newBase).getFontScale();
+
+        Configuration config = new Configuration(newBase.getResources().getConfiguration());
+        config.fontScale = scale;
+
+        if (AppCompatDelegate.getApplicationLocales().isEmpty()) {
+            Locale faLocale = new Locale("fa");
+            Locale.setDefault(faLocale);
+            config.setLocale(faLocale);
+            config.setLayoutDirection(faLocale);
+        }
+
+        super.attachBaseContext(newBase.createConfigurationContext(config));
+    }
+
+    private void applyLayoutDirection(Context context) {
+        Locale currentLocale = getEffectiveLocale(context);
+        boolean isPersian = currentLocale != null && "fa".equals(currentLocale.getLanguage());
+        int direction = isPersian ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR;
+
+        getWindow().getDecorView().setLayoutDirection(direction);
+    }
+
+    private Locale getEffectiveLocale(Context context) {
+        LocaleListCompat appLocales = AppCompatDelegate.getApplicationLocales();
+        if (!appLocales.isEmpty()) {
+            return appLocales.get(0);
+        }
+        return context.getResources().getConfiguration().getLocales().get(0);
     }
 }

@@ -28,4 +28,8 @@
     <color name="status_text">#F3F3F7</color>
     <color name="bad_result">#F0B9B2</color>
     <color name="good_result">#B9E2BB</color>
+
+    <color name="sun_bg">#D98B2B</color>
+    <color name="track_switch_tint">#E0E0E0</color>
+    <color name="divider_color">#CCCCCC</color>
 </resources>
