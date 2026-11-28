@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <include
+        android:id="@+id/headerView"
+        layout="@layout/include_header"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollViewForm"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/headerView"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/textView_student_name"
+                style="@style/FormLabel"
+                android:layout_marginTop="24dp"
+                android:labelFor="@id/editText_student_name"
+                android:text="نام دانشجو:" />
+
+            <EditText
+                android:id="@+id/editText_student_name"
+                style="@style/FormField"
+                android:autofillHints="personName"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName" />
+
+            <TextView
+                android:id="@+id/textView_student_number"
+                style="@style/FormLabel"
+                android:labelFor="@id/editText_student_number"
+                android:text="شماره دانشجویی:" />
+
+            <EditText
+                android:id="@+id/editText_student_number"
+                style="@style/FormField"
+                android:importantForAutofill="no"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:maxLength="14"
+                android:textDirection="ltr" />
+
+            <TextView
+                android:id="@+id/textView_guide_name"
+                style="@style/FormLabel"
+                android:labelFor="@id/editText_guide_name"
+                android:text="نام استاد راهنما:" />
+
+            <EditText
+                android:id="@+id/editText_guide_name"
+                style="@style/FormField"
+                android:importantForAutofill="no"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName" />
+
+            <TextView
+                android:id="@+id/textView_current_term"
+                style="@style/FormLabel"
+                android:labelFor="@id/editText_current_term"
+                android:text="ترم جاری:" />
+
+            <EditText
+                android:id="@+id/editText_current_term"
+                style="@style/FormField"
+                android:importantForAutofill="no"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:maxLength="1"
+                android:textDirection="ltr" />
+
+            <TextView
+                android:id="@+id/textView_project_term"
+                style="@style/FormLabel"
+                android:text="ترم اخذ پروژه:" />
+
+            <LinearLayout
+                android:id="@+id/layout_project_term"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="36dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="36dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbSummer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="#BDBDBD"
+                    android:fontFamily="@font/vazirmatn_medium"
+                    android:layoutDirection="rtl"
+                    android:text="تابستانه"
+                    android:textColor="@color/text_dark"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/cbMehr"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="#BDBDBD"
+                    android:fontFamily="@font/vazirmatn_medium"
+                    android:layoutDirection="rtl"
+                    android:text="مهر"
+                    android:textColor="@color/text_dark"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/cbBahman"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="#BDBDBD"
+                    android:fontFamily="@font/vazirmatn_medium"
+                    android:layoutDirection="rtl"
+                    android:text="بهمن"
+                    android:textColor="@color/text_dark"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textView_project_description"
+                style="@style/FormLabel"
+                android:labelFor="@id/editText_project_description"
+                android:text="شرح کلی پروژه:" />
+
+            <EditText
+                android:id="@+id/editText_project_description"
+                style="@style/FormField"
+                android:layout_height="180dp"
+                android:gravity="top|start"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:padding="10dp"
+                android:scrollbars="vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSubmit"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="ارسال درخواست برای استاد"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:backgroundTint="@color/primary"
+                app:cornerRadius="20dp" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/bottomNavView"
+        layout="@layout/include_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/bottom_nav_height"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
