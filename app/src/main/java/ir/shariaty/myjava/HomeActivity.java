@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
 import androidx.activity.OnBackPressedCallback;
+import android.content.Intent;
 
 public class HomeActivity extends BaseActivity {
 
@@ -27,6 +28,9 @@ public class HomeActivity extends BaseActivity {
         bindViews();
         initSideMenuPosition();
         setupMenuInteractions();
+
+        findViewById(R.id.btnProjectAffairs).setOnClickListener(v ->
+                startActivity(new Intent(HomeActivity.this, ProjectAffairsActivity.class)));
 
         setSectionsVisibility(true, true);
 

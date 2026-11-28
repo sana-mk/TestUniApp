@@ -78,6 +78,10 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
+        <activity
+            android:name=".ProjectAffairsActivity"
+            android:exported="false" />
+
         <activity android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
