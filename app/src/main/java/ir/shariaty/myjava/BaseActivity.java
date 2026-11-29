@@ -2,12 +2,15 @@ package ir.shariaty.myjava;
 
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
@@ -15,14 +18,17 @@ import androidx.core.view.WindowInsetsCompat;
 import android.content.Context;
 import android.content.res.Configuration;
 import ir.shariaty.myjava.utils.SettingsManager;
-
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-
 import java.util.Locale;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
     private int createdFontLevel;
+    private static final long SIDE_MENU_ANIM_DURATION = 220L;
+    private View layoutSideMenu;
+    private View viewMenuBackdrop;
+    private boolean isSideMenuOpen = false;
+    private OnBackPressedCallback sideMenuBackCallback;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,8 +37,20 @@ public abstract class BaseActivity extends AppCompatActivity {
         createdFontLevel = new SettingsManager(this).getFontLevel();
 
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
-    }
 
+        sideMenuBackCallback = new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (isSideMenuOpen) {
+                    closeSideMenu();
+                } else {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, sideMenuBackCallback);
+    }
 
     @Override
     protected void onResume() {
@@ -47,7 +65,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.setContentView(layoutResID);
         applySystemBarInsets();
     }
-
 
     private void applySystemBarInsets() {
         View contentView = findViewById(android.R.id.content);
@@ -94,6 +111,7 @@ public abstract class BaseActivity extends AppCompatActivity {
             if (showMenu) {
                 btnMenu.setVisibility(View.VISIBLE);
                 btnMenu.setOnClickListener(v -> onHeaderMenuClicked());
+                initSideMenu();
             } else {
                 btnMenu.setVisibility(View.GONE);
             }
@@ -128,7 +146,18 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected void onHeaderMenuClicked() {
-        Toast.makeText(this, "منو کلیک شد", Toast.LENGTH_SHORT).show();
+        if (layoutSideMenu == null || viewMenuBackdrop == null) {
+            initSideMenu();
+        }
+        if (layoutSideMenu != null && viewMenuBackdrop != null) {
+            if (isSideMenuOpen) {
+                closeSideMenu();
+            } else {
+                openSideMenu();
+            }
+        } else {
+            Toast.makeText(this, "منو کلیک شد", Toast.LENGTH_SHORT).show();
+        }
     }
 
     protected void setHeaderBackground(int resId) {
@@ -254,5 +283,163 @@ public abstract class BaseActivity extends AppCompatActivity {
             return appLocales.get(0);
         }
         return context.getResources().getConfiguration().getLocales().get(0);
+    }
+
+    protected void initSideMenu() {
+        layoutSideMenu = findViewById(R.id.layoutSideMenu);
+        viewMenuBackdrop = findViewById(R.id.viewMenuBackdrop);
+        if (layoutSideMenu == null || viewMenuBackdrop == null) {
+            return;
+        }
+
+        layoutSideMenu.post(() -> {
+            if (!isSideMenuOpen) {
+                layoutSideMenu.setTranslationX(getClosedMenuTranslationX(layoutSideMenu.getWidth()));
+            }
+        });
+
+        View btnClose = findViewById(R.id.btnCloseMenu);
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> closeSideMenu());
+        }
+
+        viewMenuBackdrop.setOnClickListener(v -> closeSideMenu());
+
+        applySideMenuBackground();
+
+        View itemHome = findViewById(R.id.itemMenuHome);
+        if (itemHome != null) {
+            itemHome.setOnClickListener(v -> {
+                closeSideMenu();
+                onSideMenuHomeClicked();
+            });
+        }
+
+        View itemPastConferences = findViewById(R.id.itemMenuPastConferences);
+        if (itemPastConferences != null) {
+            itemPastConferences.setOnClickListener(v -> {
+                closeSideMenu();
+                onSideMenuPastConferencesClicked();
+            });
+        }
+
+        View itemPastAnnouncements = findViewById(R.id.itemMenuPastAnnouncements);
+        if (itemPastAnnouncements != null) {
+            itemPastAnnouncements.setOnClickListener(v -> {
+                closeSideMenu();
+                onSideMenuPastAnnouncementsClicked();
+            });
+        }
+    }
+
+    protected void openSideMenu() {
+        if (layoutSideMenu == null || viewMenuBackdrop == null) {
+            initSideMenu();
+        }
+        if (layoutSideMenu == null || viewMenuBackdrop == null) {
+            return;
+        }
+
+        isSideMenuOpen = true;
+        if (sideMenuBackCallback != null) {
+            sideMenuBackCallback.setEnabled(true);
+        }
+
+        viewMenuBackdrop.setVisibility(View.VISIBLE);
+        viewMenuBackdrop.animate()
+                .alpha(1f)
+                .setDuration(SIDE_MENU_ANIM_DURATION)
+                .start();
+
+        int menuWidth = layoutSideMenu.getWidth();
+        if (menuWidth == 0) {
+            layoutSideMenu.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            menuWidth = layoutSideMenu.getMeasuredWidth();
+        }
+
+        layoutSideMenu.setVisibility(View.VISIBLE);
+        layoutSideMenu.setTranslationX(getClosedMenuTranslationX(menuWidth));
+        layoutSideMenu.animate()
+                .translationX(0f)
+                .setDuration(SIDE_MENU_ANIM_DURATION)
+                .withEndAction(null)
+                .start();
+    }
+
+    protected void closeSideMenu() {
+        if (layoutSideMenu == null || viewMenuBackdrop == null) {
+            return;
+        }
+
+        isSideMenuOpen = false;
+
+        int menuWidth = layoutSideMenu.getWidth();
+        if (menuWidth == 0) {
+            menuWidth = layoutSideMenu.getMeasuredWidth();
+        }
+        float closedTranslationX = getClosedMenuTranslationX(menuWidth);
+
+        viewMenuBackdrop.animate()
+                .alpha(0f)
+                .setDuration(SIDE_MENU_ANIM_DURATION)
+                .withEndAction(() -> viewMenuBackdrop.setVisibility(View.GONE))
+                .start();
+
+        layoutSideMenu.animate()
+                .translationX(closedTranslationX)
+                .setDuration(SIDE_MENU_ANIM_DURATION)
+                .withEndAction(() -> layoutSideMenu.setVisibility(View.GONE))
+                .start();
+    }
+
+    protected void onSideMenuHomeClicked() {
+        if (!(this instanceof HomeActivity)) {
+            navigateToHome();
+        }
+    }
+
+    protected void onSideMenuPastConferencesClicked() { } //TODO
+
+    protected void onSideMenuPastAnnouncementsClicked() { } //TODO
+
+    private boolean isRtlLayout() {
+        View decorView = getWindow() != null ? getWindow().getDecorView() : null;
+        if (decorView != null) {
+            return decorView.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        }
+        return getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+    }
+
+    private float getClosedMenuTranslationX(int menuWidth) {
+        return isRtlLayout() ? menuWidth : -menuWidth;
+    }
+
+    private void applySideMenuBackground() {
+        if (layoutSideMenu == null) {
+            return;
+        }
+
+        float radiusPx = 30f * getResources().getDisplayMetrics().density;
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setShape(GradientDrawable.RECTANGLE);
+        drawable.setColor(ContextCompat.getColor(this, R.color.white));
+
+        if (isRtlLayout()) {
+            drawable.setCornerRadii(new float[]{
+                    radiusPx, radiusPx,
+                    0f, 0f,
+                    0f, 0f,
+                    0f, 0f
+            });
+        } else {
+            drawable.setCornerRadii(new float[]{
+                    0f, 0f,
+                    radiusPx, radiusPx,
+                    0f, 0f,
+                    0f, 0f
+            });
+        }
+
+        layoutSideMenu.setBackground(drawable);
     }
 }

@@ -4,8 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:layoutDirection="rtl">
+    android:background="@color/background">
 
     <include
         android:id="@+id/headerView"
@@ -34,7 +33,6 @@
             android:background="@drawable/radius_gradient_btn"
             android:drawablePadding="180dp"
             android:drawableEnd="@drawable/ic_project"
-            android:fontFamily="@font/vazirmatn_bold"
             android:gravity="center"
             android:paddingStart="22dp"
             android:paddingEnd="22dp"
@@ -69,26 +67,21 @@
                 android:paddingBottom="14dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/vazirmatn_bold"
                     android:text="۱"
                     android:layout_weight="1"
                     android:textColor="@color/primary"
                     android:textSize="38sp" />
 
-
                 <TextView
-                    android:layout_width="205dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:fontFamily="@font/vazir"
+                    android:layout_weight="3"
                     android:gravity="start"
                     android:text="درخواست اولیه"
                     android:textColor="@color/text_dark"
                     android:textSize="18sp" />
-
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -121,19 +114,17 @@
                 android:paddingBottom="14dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/vazirmatn_bold"
-                    android:text="۲  "
+                    android:text="۲"
                     android:layout_weight="1"
                     android:textColor="@color/primary"
                     android:textSize="38sp" />
 
                 <TextView
-                    android:layout_width="260dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:fontFamily="@font/vazir"
+                    android:layout_weight="3"
                     android:gravity="start"
                     android:text="تکمیل و بررسی فرم پروژه"
                     android:textColor="@color/text_dark"
@@ -172,19 +163,17 @@
                 android:paddingBottom="14dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/vazirmatn_bold"
                     android:text="۳"
                     android:layout_weight="1"
                     android:textColor="@color/primary"
                     android:textSize="38sp" />
 
                 <TextView
-                    android:layout_width="220dp"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="2"
-                    android:fontFamily="@font/vazir"
+                    android:layout_weight="3"
                     android:gravity="start"
                     android:text="دفاع"
                     android:textColor="@color/text_dark"
@@ -207,6 +196,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:maxImageSize="28dp"
         app:tint="@color/gray" />
+
+    <include layout="@layout/include_side_menu" />
 
     <include
         android:id="@+id/bottomNavView"

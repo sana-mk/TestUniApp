@@ -157,6 +157,8 @@
         app:maxImageSize="28dp"
         app:tint="@color/gray" />
 
+    <include layout="@layout/include_side_menu" />
+
     <include
         android:id="@+id/bottomNavView"
         layout="@layout/include_bottom_nav"
