@@ -9,7 +9,7 @@ public class FirstRequestActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_first_request);
 
-        setupHeader(true, true, true);
+        setupHeader(false, true, true);
         setHeaderBackground(R.color.primary_dark);
         setupBottomNav(R.id.nav_home);
     }

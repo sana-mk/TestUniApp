@@ -80,11 +80,24 @@
 
         <activity
             android:name=".ProjectAffairsActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
 
         <activity android:name=".SettingsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+
+
+        <activity
+            android:name=".CompleteProjectActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+        <activity
+            android:name=".FirstRequestActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
 
     </application>
 
