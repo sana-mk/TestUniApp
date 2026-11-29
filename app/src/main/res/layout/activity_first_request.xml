@@ -121,16 +121,22 @@
         app:backgroundTint="@color/card_background"
         app:layout_constraintBottom_toTopOf="@id/bottomNavView"
         app:layout_constraintStart_toStartOf="parent"
-        app:maxImageSize="28dp"
-        app:tint="@color/gray" />
+        app:maxImageSize="35dp"
+        app:tint="@color/gray"
+        app:shapeAppearanceOverlay="@style/CircleImage" />
 
     <include layout="@layout/include_side_menu" />
 
     <include
         android:id="@+id/bottomNavView"
         layout="@layout/include_bottom_nav"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/bottom_nav_height"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
